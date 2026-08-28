@@ -8,6 +8,14 @@ import {
   MatchContextAnalysis,
   MatchContextInput,
 } from "../intelligence-provider.interface";
+import {
+  availabilitySystemPrompt,
+  availabilityUserPrompt,
+  expectedLineupSystemPrompt,
+  expectedLineupUserPrompt,
+  matchContextSystemPrompt,
+  matchContextUserPrompt,
+} from "../intelligence.prompts";
 import { OpenAiClient } from "./openai.client";
 
 @Injectable()
@@ -19,15 +27,8 @@ export class OpenAiIntelligenceProvider implements FootballIntelligenceProvider 
   ): Promise<AvailabilityAnalysis> {
     return this.openAi.createStructuredCompletion<AvailabilityAnalysis>({
       messages: [
-        {
-          role: "system",
-          content:
-            "You are a football availability analyst. Return JSON with homeTeam, awayTeam (arrays of player status), and summary.",
-        },
-        {
-          role: "user",
-          content: `Analyze availability for ${input.homeTeam} vs ${input.awayTeam} on ${input.kickoffAt}.`,
-        },
+        { role: "system", content: availabilitySystemPrompt },
+        { role: "user", content: availabilityUserPrompt(input) },
       ],
     });
   }
@@ -37,15 +38,8 @@ export class OpenAiIntelligenceProvider implements FootballIntelligenceProvider 
   ): Promise<ExpectedLineupAnalysis> {
     return this.openAi.createStructuredCompletion<ExpectedLineupAnalysis>({
       messages: [
-        {
-          role: "system",
-          content:
-            "You are a football lineup analyst. Return JSON with homeTeam and awayTeam expected lineups.",
-        },
-        {
-          role: "user",
-          content: `Predict expected lineups for ${input.homeTeam} vs ${input.awayTeam} on ${input.kickoffAt}.`,
-        },
+        { role: "system", content: expectedLineupSystemPrompt },
+        { role: "user", content: expectedLineupUserPrompt(input) },
       ],
     });
   }
@@ -55,15 +49,8 @@ export class OpenAiIntelligenceProvider implements FootballIntelligenceProvider 
   ): Promise<MatchContextAnalysis> {
     return this.openAi.createStructuredCompletion<MatchContextAnalysis>({
       messages: [
-        {
-          role: "system",
-          content:
-            "You are a football context analyst. Return JSON with rotation risk, fixture congestion, and keyFactors.",
-        },
-        {
-          role: "user",
-          content: `Analyze match context for ${input.homeTeam} vs ${input.awayTeam} on ${input.kickoffAt}.`,
-        },
+        { role: "system", content: matchContextSystemPrompt },
+        { role: "user", content: matchContextUserPrompt(input) },
       ],
     });
   }
