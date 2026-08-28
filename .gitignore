@@ -21,6 +21,11 @@ out/
 build
 dist/
 
+# accidental TypeScript emit in source trees
+apps/api/src/**/*.js
+apps/api/src/**/*.js.map
+apps/api/src/**/*.d.ts
+
 # misc
 .DS_Store
 *.pem
