@@ -1,0 +1,7 @@
+export enum ModelType {
+  ELO = "ELO",
+  POISSON = "POISSON",
+  DIXON_COLES = "DIXON_COLES",
+  XGBOOST = "XGBOOST",
+  ENSEMBLE = "ENSEMBLE",
+}

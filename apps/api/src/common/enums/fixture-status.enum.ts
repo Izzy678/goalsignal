@@ -1,0 +1,7 @@
+export enum FixtureStatus {
+  SCHEDULED = "SCHEDULED",
+  LIVE = "LIVE",
+  FINISHED = "FINISHED",
+  POSTPONED = "POSTPONED",
+  CANCELLED = "CANCELLED",
+}
