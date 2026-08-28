@@ -26,7 +26,10 @@ export class HealthService {
       checks: {
         database,
         apiFootballKey: this.config.hasApiFootballKey,
+        intelligenceProvider: this.config.intelligenceProvider,
+        geminiApiKey: this.config.hasGeminiApiKey,
         openAiApiKey: this.config.hasOpenAiApiKey,
+        intelligenceReady: this.config.hasActiveIntelligenceKey,
       },
     };
   }

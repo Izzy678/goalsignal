@@ -1,5 +1,6 @@
 import { plainToInstance, Type } from "class-transformer";
 import {
+  IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -8,6 +9,10 @@ import {
   Min,
   validateSync,
 } from "class-validator";
+
+export const INTELLIGENCE_PROVIDERS = ["gemini", "openai"] as const;
+export type IntelligenceProviderName =
+  (typeof INTELLIGENCE_PROVIDERS)[number];
 
 class EnvironmentVariables {
   @IsString()
@@ -34,6 +39,18 @@ class EnvironmentVariables {
   @IsString()
   @IsOptional()
   OPENAI_API_KEY?: string;
+
+  @IsString()
+  @IsOptional()
+  GEMINI_API_KEY?: string;
+
+  @IsString()
+  @IsOptional()
+  GEMINI_MODEL = "gemini-3.5-flash-lite";
+
+  @IsIn(INTELLIGENCE_PROVIDERS)
+  @IsOptional()
+  INTELLIGENCE_PROVIDER: IntelligenceProviderName = "gemini";
 
   @IsString()
   @IsOptional()
